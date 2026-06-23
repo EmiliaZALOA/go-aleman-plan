@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GO! Alemán Club – Plan de Estudio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #3B2FCC;
+  --primary-light: #EEF0FF;
+  --primary-mid: #6C63FF;
+  --accent: #F5A623;
+  --accent-light: #FFF7E6;
+  --success: #1DB370;
+  --success-light: #E6F9F1;
+  --surface: #FFFFFF;
+  --surface-2: #F7F8FC;
+  --surface-3: #ECEEF6;
+  --border: #E2E5F1;
+  --text-primary: #111827;
+  --text-secondary: #4B5563;
+  --text-muted: #9CA3AF;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06),0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.08),0 2px 4px rgba(0,0,0,0.04);
+  --shadow-lg: 0 10px 30px rgba(0,0,0,0.1),0 4px 8px rgba(0,0,0,0.04);
+  --radius-sm: 6px; --radius-md: 10px; --radius-lg: 16px;
+  --font-display: 'Sora', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:var(--font-body);background:var(--surface-2);color:var(--text-primary);line-height:1.6;min-height:100vh;}
+
+/* HEADER */
+.app-header{background:linear-gradient(135deg,#1E1466 0%,#3B2FCC 55%,#6C63FF 100%);padding:2rem 1.5rem 2rem;position:relative;overflow:hidden;}
+.app-header::before{content:'';position:absolute;top:-50px;right:-50px;width:220px;height:220px;background:rgba(255,255,255,0.05);border-radius:50%;}
+.app-header::after{content:'';position:absolute;bottom:-70px;left:-30px;width:180px;height:180px;background:rgba(255,255,255,0.04);border-radius:50%;}
+.header-inner{position:relative;z-index:1;max-width:900px;margin:0 auto;}
+.header-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.15);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.2);border-radius:99px;padding:4px 14px;font-size:12px;font-weight:500;color:rgba(255,255,255,0.9);margin-bottom:1rem;}
+.header-title{font-family:var(--font-display);font-size:clamp(1.6rem,4vw,2.2rem);font-weight:700;color:#fff;margin-bottom:0.35rem;letter-spacing:-0.02em;}
+.header-sub{font-size:14px;color:rgba(255,255,255,0.7);margin-bottom:1.5rem;}
+
+/* COURSE SELECTOR */
+.course-selector{display:flex;gap:8px;flex-wrap:wrap;}
+.course-btn{padding:7px 18px;border-radius:99px;border:1.5px solid rgba(255,255,255,0.3);background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.8);font-size:13px;font-weight:500;font-family:var(--font-body);cursor:pointer;transition:all 0.2s;}
+.course-btn:hover{border-color:rgba(255,255,255,0.6);background:rgba(255,255,255,0.18);}
+.course-btn.active{background:#fff;color:var(--primary);border-color:#fff;font-weight:600;}
+
+/* SUBLEVEL INDICATOR */
+.sublevel-bar{display:flex;gap:0;margin-top:1rem;background:rgba(255,255,255,0.1);border-radius:99px;overflow:hidden;border:1px solid rgba(255,255,255,0.2);max-width:400px;}
+.sublevel-half{flex:1;padding:5px 14px;text-align:center;font-size:12px;font-weight:600;color:rgba(255,255,255,0.6);transition:all 0.3s;cursor:default;}
+.sublevel-half.active-half{background:rgba(255,255,255,0.2);color:#fff;}
+
+/* MAIN */
+.main{padding:0 1rem 3rem;max-width:900px;margin:0 auto;}
+
+/* STATS */
+.stats-strip{display:flex;flex-direction:row;flex-wrap:wrap;gap:10px;margin-top:1.5rem;margin-bottom:1.5rem;}
+.stat-card{background:var(--surface);border-radius:var(--radius-md);padding:14px 20px;box-shadow:var(--shadow-md);text-align:left;border:1px solid var(--border);display:flex;align-items:center;gap:14px;flex:1 1 calc(50% - 10px);min-width:140px;}
+.stat-num{font-family:var(--font-display);font-size:26px;font-weight:700;color:var(--primary);line-height:1;flex-shrink:0;}
+.stat-label{font-size:12px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.04em;line-height:1.4;}
+
+/* PROGRESS */
+.progress-section{background:var(--surface);border-radius:var(--radius-lg);padding:1.25rem 1.5rem;margin-bottom:1.25rem;box-shadow:var(--shadow-sm);border:1px solid var(--border);}
+.progress-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;}
+.progress-title{font-size:12px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.06em;}
+.progress-pct{font-family:var(--font-display);font-size:20px;font-weight:700;color:var(--primary);}
+.progress-bar-bg{background:var(--surface-3);border-radius:99px;height:8px;overflow:hidden;position:relative;}
+.progress-bar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--primary) 0%,var(--primary-mid) 100%);transition:width 0.6s cubic-bezier(0.4,0,0.2,1);min-width:0;}
+.progress-midmark{position:absolute;top:0;left:50%;width:2px;height:100%;background:rgba(0,0,0,0.12);transform:translateX(-50%);}
+.progress-sublabels{display:flex;justify-content:space-between;margin-top:5px;font-size:10px;color:var(--text-muted);}
+.streak-row{display:flex;align-items:center;gap:6px;margin-top:0.75rem;font-size:12px;color:var(--text-secondary);}
+.streak-count{font-weight:700;color:var(--accent);}
+
+/* BADGES */
+.badges-section{background:var(--surface);border-radius:var(--radius-lg);padding:1.25rem 1.5rem;margin-bottom:1.25rem;box-shadow:var(--shadow-sm);border:1px solid var(--border);}
+.section-heading{font-size:12px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:1rem;}
+.badges-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:10px;}
+.badge-item{display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;}
+.badge-icon{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:21px;border:2px solid transparent;transition:all 0.3s;}
+.badge-icon.earned{background:var(--accent-light);border-color:var(--accent);box-shadow:0 0 0 3px rgba(245,166,35,0.15);}
+.badge-icon.locked{background:var(--surface-3);border-color:var(--border);filter:grayscale(1) opacity(0.45);}
+.badge-name{font-size:10px;font-weight:500;color:var(--text-muted);line-height:1.3;}
+.badge-name.earned{color:var(--text-secondary);}
+
+/* MONTH NAV - split into two halves */
+.sublevel-section-label{font-size:11px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:6px;display:flex;align-items:center;gap:6px;}
+.sublevel-section-label span{background:var(--primary);color:#fff;border-radius:99px;padding:2px 10px;font-size:10px;}
+.months-row{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;margin-bottom:1rem;}
+.months-row::-webkit-scrollbar{display:none;}
+.month-nav-wrapper{margin-bottom:1.25rem;}
+.month-btn{flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 14px;border-radius:var(--radius-md);border:1.5px solid var(--border);background:var(--surface);cursor:pointer;transition:all 0.2s;font-family:var(--font-body);min-width:72px;}
+.month-btn:hover{border-color:var(--primary);background:var(--primary-light);}
+.month-btn.active{background:var(--primary);border-color:var(--primary);box-shadow:var(--shadow-md);}
+.month-btn .m-num{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-muted);}
+.month-btn.active .m-num{color:rgba(255,255,255,0.65);}
+.month-btn .m-name{font-size:12px;font-weight:600;color:var(--text-primary);}
+.month-btn.active .m-name{color:#fff;}
+.month-btn .m-ring{width:32px;height:4px;border-radius:99px;background:var(--surface-3);overflow:hidden;margin-top:4px;}
+.month-btn .m-ring-fill{height:100%;border-radius:99px;background:var(--success);transition:width 0.4s;}
+.month-btn.active .m-ring{background:rgba(255,255,255,0.2);}
+.month-btn.active .m-ring-fill{background:rgba(255,255,255,0.8);}
+
+/* MONTH CARD */
+.month-card{background:var(--surface);border-radius:var(--radius-lg);border:1px solid var(--border);box-shadow:var(--shadow-sm);overflow:hidden;}
+.month-card-header{padding:1.25rem 1.5rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:1rem;}
+.month-number{font-family:var(--font-display);font-size:42px;font-weight:700;line-height:1;color:var(--primary);opacity:0.12;flex-shrink:0;min-width:52px;}
+.month-info{flex:1;}
+.month-theme{font-family:var(--font-display);font-size:16px;font-weight:700;color:var(--text-primary);margin-bottom:3px;}
+.month-goal{font-size:12px;color:var(--text-secondary);}
+.month-progress-pill{display:flex;align-items:center;gap:5px;background:var(--success-light);border-radius:99px;padding:4px 12px;font-size:12px;font-weight:600;color:var(--success);flex-shrink:0;align-self:flex-start;}
+.sublevel-chip{display:inline-flex;align-items:center;background:var(--primary-light);color:var(--primary);border-radius:99px;padding:3px 10px;font-size:11px;font-weight:600;margin-top:4px;}
+
+/* WEEK TABS */
+.week-tabs{display:flex;border-bottom:1px solid var(--border);}
+.week-tab{flex:1;padding:10px 6px;text-align:center;font-size:12px;font-weight:600;color:var(--text-muted);cursor:pointer;border-bottom:2px solid transparent;transition:all 0.2s;font-family:var(--font-body);background:none;border-top:none;border-left:none;border-right:none;}
+.week-tab:hover{color:var(--primary);background:var(--primary-light);}
+.week-tab.active{color:var(--primary);border-bottom-color:var(--primary);background:var(--primary-light);}
+.week-tab .wt-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--success);margin-left:4px;vertical-align:middle;}
+
+/* WEEK CONTENT */
+.week-content{padding:1.25rem 1.5rem;}
+@keyframes fadeSlide{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.week-content{animation:fadeSlide 0.22s ease;}
+.week-intro{font-size:13px;color:var(--text-secondary);margin-bottom:1.1rem;padding:10px 14px;background:var(--primary-light);border-radius:var(--radius-sm);border-left:3px solid var(--primary);}
+
+/* WEEK SUMMARY */
+.week-summary{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:1.25rem;}
+.ws-item{background:var(--surface-3);border-radius:var(--radius-sm);padding:8px 5px;text-align:center;}
+.ws-emoji{font-size:15px;display:block;margin-bottom:2px;}
+.ws-label{font-size:9px;color:var(--text-muted);font-weight:500;line-height:1.3;}
+.ws-val{font-size:11px;font-weight:700;color:var(--primary);}
+
+/* ACTIVITIES */
+.activities-list{display:flex;flex-direction:column;gap:10px;}
+.activity-item{border:1px solid var(--border);border-radius:var(--radius-md);overflow:hidden;transition:border-color 0.2s;}
+.activity-item.completed{border-color:var(--success);}
+.activity-header{display:flex;align-items:center;gap:12px;padding:14px;cursor:pointer;transition:background 0.15s;}
+.activity-header:hover{background:var(--surface-2);}
+.activity-item.completed .activity-header{background:var(--success-light);}
+.activity-item.completed .activity-header:hover{background:#d0f5e5;}
+.activity-check{width:22px;height:22px;border-radius:50%;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.25s;cursor:pointer;background:var(--surface);}
+.activity-check.checked{background:var(--success);border-color:var(--success);}
+.check-icon{display:none;color:#fff;font-size:12px;font-weight:800;}
+.activity-check.checked .check-icon{display:block;}
+@keyframes checkPop{0%{transform:scale(0.5);opacity:0}60%{transform:scale(1.25)}100%{transform:scale(1);opacity:1}}
+.activity-check.checked{animation:checkPop 0.28s ease;}
+.activity-emoji{font-size:20px;flex-shrink:0;}
+.activity-info{flex:1;min-width:0;}
+.activity-name{font-size:14px;font-weight:600;color:var(--text-primary);margin-bottom:2px;}
+.activity-item.completed .activity-name{text-decoration:line-through;color:var(--text-muted);}
+.activity-meta{font-size:11px;color:var(--text-muted);line-height:1.4;}
+.activity-time{font-size:11px;font-weight:600;color:var(--primary);background:var(--primary-light);padding:3px 9px;border-radius:99px;flex-shrink:0;}
+.activity-item.completed .activity-time{color:var(--success);background:var(--success-light);}
+.chevron{color:var(--text-muted);font-size:11px;flex-shrink:0;transition:transform 0.2s;}
+.activity-item.open .chevron{transform:rotate(180deg);}
+.activity-detail{display:none;padding:0 14px 14px 48px;}
+.activity-item.open .activity-detail{display:block;}
+.detail-title{font-size:11px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px;margin-top:4px;}
+.task-list{display:flex;flex-direction:column;gap:5px;}
+.task-item{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--text-secondary);padding:6px 10px;background:var(--surface-2);border-radius:var(--radius-sm);}
+.task-dot{width:5px;height:5px;border-radius:50%;background:var(--primary-mid);flex-shrink:0;margin-top:5px;}
+.tip-box{margin-top:10px;padding:9px 12px;background:var(--accent-light);border-radius:var(--radius-sm);font-size:12px;color:#7A5000;display:flex;gap:7px;line-height:1.5;}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--primary);color:#fff;padding:10px 18px;border-radius:var(--radius-md);font-size:14px;font-weight:600;box-shadow:var(--shadow-lg);z-index:9999;transform:translateY(80px);opacity:0;transition:all 0.35s cubic-bezier(0.34,1.56,0.64,1);max-width:280px;line-height:1.4;}
+.toast.show{transform:translateY(0);opacity:1;}
+
+@media(max-width:600px){
+  .app-header{padding:1.5rem 1rem 3.2rem;}
+  .activity-detail{padding-left:14px;}
+  .week-summary{grid-template-columns:repeat(3,1fr);}
+  .month-number{display:none;}
+}
+</style>
+</head>
+<body>
+<div class="toast" id="toast"></div>
+
+<!-- HEADER -->
+<div class="app-header">
+  <div class="header-inner">
+    <div class="header-badge">🇩🇪 GO! Alemán Club</div>
+    <div class="header-title">Plan de Estudio</div>
+    <div class="header-sub">6 meses · 2 subniveles · 40 lecciones · Progreso guardado automáticamente</div>
+    <div class="course-selector" id="courseSelector"></div>
+    <div class="sublevel-bar" id="sublevelBar">
+      <div class="sublevel-half active-half" id="sh1"></div>
+      <div class="sublevel-half" id="sh2"></div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="stats-strip">
+    <div class="stat-card"><div class="stat-num" id="statDone">0</div><div class="stat-label">Completadas</div></div>
+    <div class="stat-card"><div class="stat-num" id="statPoints">0</div><div class="stat-label">Puntos XP</div></div>
+    <div class="stat-card"><div class="stat-num" id="statStreak">0</div><div class="stat-label">Días racha</div></div>
+    <div class="stat-card"><div class="stat-num" id="statPct">0%</div><div class="stat-label">Progreso</div></div>
+  </div>
+
+  <div class="progress-section">
+    <div class="progress-header">
+      <div class="progress-title">Progreso total del curso</div>
+      <div class="progress-pct" id="overallPct">0%</div>
+    </div>
+    <div class="progress-bar-bg">
+      <div class="progress-bar-fill" id="overallBar" style="width:0%"></div>
+      <div class="progress-midmark"></div>
+    </div>
+    <div class="progress-sublabels">
+      <span id="sub1label">Subnivel 1 (meses 1–3)</span>
+      <span>▼ mitad</span>
+      <span id="sub2label">Subnivel 2 (meses 4–6)</span>
+    </div>
+    <div class="streak-row">
+      <span>🔥</span><span>Racha actual:</span>
+      <span class="streak-count" id="streakCount">0 días</span>
+      <span>–</span><span id="streakMsg">¡Empieza hoy!</span>
+    </div>
+  </div>
+
+  <div class="badges-section">
+    <div class="section-heading">Logros desbloqueados</div>
+    <div class="badges-grid" id="badgesGrid"></div>
+  </div>
+
+  <div id="monthNavWrapper"></div>
+  <div id="monthContent"></div>
+</div>
+
+<script>
+// ============================================================
+// COURSE DATA
+// ============================================================
+const COURSES = [
+  { id:'A1',  sub1:'A1.1', sub2:'A1.2', label:'Curso A1',  desc:'Principiante' },
+  { id:'A2',  sub1:'A2.1', sub2:'A2.2', label:'Curso A2',  desc:'Elemental' },
+  { id:'B1',  sub1:'B1.1', sub2:'B1.2', label:'Curso B1',  desc:'Intermedio' },
+  { id:'B2',  sub1:'B2.1', sub2:'B2.2', label:'Curso B2',  desc:'Avanzado' },
+];
+
+// 6 meses, cada mes 4 semanas
+// Semanas 1-3: activas (2 lecciones videokurs c/u) → 6 lecciones/mes × 3 meses = 18 lecciones por subnivel
+// Semana 4: repaso (0 lecciones nuevas)
+// Pero queremos 20 lecciones por subnivel en 3 meses:
+// Mes 1: sem1=2, sem2=2, sem3=2, sem4=repaso → 6
+// Mes 2: sem1=2, sem2=2, sem3=2, sem4=repaso → 6
+// Mes 3: sem1=2, sem2=2, sem3=4, sem4=evaluación final → 8   TOTAL: 20 ✓
+const LEC_PLAN = [
+  // Mes 1 subnivel
+  [2, 2, 2, 0],
+  // Mes 2 subnivel
+  [2, 2, 2, 0],
+  // Mes 3 subnivel (cierre + evaluación)
+  [2, 2, 4, 0],
+];
+
+// Escenarios GO! Laut
+const ESC_PLAN = [
+  [4, 4, 4, 2], // mes 1: semanas 1-3 normales, sem4 repaso
+  [4, 4, 4, 2],
+  [4, 4, 3, 2], // mes 3: sem3 menos por más videokurs
+];
+
+// Capítulos audiolibro: 1/semana, 24 semanas = 24 caps por subnivel... (en realidad 12 por subnivel × 2 subniveles = 24 total)
+// Vocabulario sesiones: 5/semana activa, 3/semana repaso
+const VOC_PLAN = [[5,5,5,3],[5,5,5,3],[5,5,5,3]];
+const CLASES_PLAN = [[2,2,2,1],[2,2,2,1],[2,2,2,1]];
+
+const WEEK_TYPES = [
+  ['normal','normal','normal','repaso'],
+  ['normal','normal','normal','repaso'],
+  ['normal','normal','intensiva','evaluacion'],
+];
+
+const MONTH_NAMES = [
+  'Arranque',
+  'Construcción',
+  'Consolidación',
+  'Profundización',
+  'Producción',
+  'Dominio',
+];
+
+// Tips por tipo de actividad
+const TIPS = {
+  video:[
+    'Pausa el video después de cada explicación y reformula el concepto con tus propias palabras.',
+    'No pases a la siguiente lección hasta completar todos los ejercicios de práctica de la actual.',
+    'Vuelve a ver la lección al día siguiente: la memoria consolida mientras duermes.',
+    'Toma apuntes a mano: un cuaderno de gramática propio vale más que cualquier resumen.',
+    'Si algo no queda claro, re-mira solo ese fragmento concreto, no la lección entera.',
+    'Conecta lo que ves en el video con frases de tu vida cotidiana real.',
+  ],
+  audio:[
+    'Primera escucha sin pausar; segunda escucha tomando notas de lo que no entendiste.',
+    'Escucha sin leer la transcripción primero: entrena el oído puro.',
+    'Anota las palabras desconocidas y búscalas solo al terminar el capítulo.',
+    'Intenta resumir el capítulo en 2-3 oraciones justo después de escucharlo.',
+    'Escucha en un momento del día en que puedas concentrarte completamente.',
+    'Si tienes transcripción, léela solo después de escuchar dos veces.',
+  ],
+  laut:[
+    'Escucha cada escenario entero antes de empezar a repetir.',
+    'Imita la entonación nativa, no solo las palabras.',
+    'Grábate en al menos uno de los escenarios y escúchate después.',
+    'Practica los escenarios en voz alta, nunca solo mentalmente.',
+    'Anota las frases que más te cuesten y trabájalas por separado ese día.',
+    'Haz los escenarios en momentos diferentes del día: mañana y tarde.',
+  ],
+  vocab:[
+    'Constancia es todo: 10 minutos diarios superan a 1 hora una vez a la semana.',
+    'Usa cada palabra nueva en una oración propia antes de pasar a la siguiente.',
+    'Activa la app antes de dormir: la consolidación ocurre durante el sueño.',
+    'Cuando una palabra falle 3 veces, crea una imagen mental o historia con ella.',
+    'Revisa las tarjetas del día anterior antes de añadir las nuevas.',
+    'No añadas más de 8-10 palabras nuevas por sesión para no saturar la memoria.',
+  ],
+  vivo:[
+    'Llega con al menos una pregunta preparada de lo que estudiaste esa semana.',
+    'Habla aunque cometas errores: la clase en vivo es para practicar, no para demostrar.',
+    'Anota las correcciones que haga el profesor durante la sesión.',
+    'Escribe 3 frases nuevas que hayas aprendido justo al terminar la clase.',
+    'Participa activamente aunque no estés seguro: la duda también enseña.',
+    'El objetivo de la clase en vivo es la fluidez, no la perfección.',
+  ],
+};
+function tip(type, i){ return TIPS[type][i % TIPS[type].length]; }
+
+// Genera las 4 semanas de un mes dado el índice de mes DENTRO del subnivel (0,1,2)
+// y el índice de mes global (0-5) para calcular números acumulados
+function buildWeeks(course, monthInSub, globalMonth) {
+  const sub = globalMonth < 3 ? course.sub1 : course.sub2;
+  const subNum = globalMonth < 3 ? 1 : 2;
+  const lecPlan = LEC_PLAN[monthInSub];
+  const escPlan = ESC_PLAN[monthInSub];
+  const vocPlan = VOC_PLAN[monthInSub];
+  const clasesPlan = CLASES_PLAN[monthInSub];
+  const wTypes = WEEK_TYPES[monthInSub];
+
+  // Acumulado lecciones previas en este subnivel
+  const lecPrevMonths = LEC_PLAN.slice(0, monthInSub).map(w=>w.reduce((a,b)=>a+b,0)).reduce((a,b)=>a+b,0);
+  // Capítulo audiolibro acumulado (1/semana por subnivel)
+  const capPrevMonths = monthInSub * 4;
+
+  return [0,1,2,3].map(wi => {
+    const lec = lecPlan[wi];
+    const esc = escPlan[wi];
+    const voc = vocPlan[wi];
+    const clases = clasesPlan[wi];
+    const wtype = wTypes[wi];
+    const isRepaso = wtype === 'repaso';
+    const isEval = wtype === 'evaluacion';
+    const isIntensiva = wtype === 'intensiva';
+
+    // Acumulado lecciones hasta esta semana en el subnivel
+    const lecAcumSub = lecPrevMonths + lecPlan.slice(0,wi+1).reduce((a,b)=>a+b,0);
+    const capNum = capPrevMonths + wi + 1;
+
+    let introText = '';
+    if (isEval) introText = `📋 Semana de evaluación final del ${sub} – cierre del subnivel y revisión integral.`;
+    else if (isRepaso) introText = `🔄 Semana de repaso – consolida lo aprendido en el mes ${globalMonth+1} sin añadir material nuevo.`;
+    else if (isIntensiva) introText = `⚡ Semana intensiva – ritmo más alto de videokurs para cerrar el ${sub} con fuerza.`;
+    else introText = `📅 Semana ${wi+1} – mantén el ritmo habitual. Vas por la lección ${lecAcumSub} de 20 del ${sub}.`;
+
+    const acts = [];
+
+    // 1. VIDEOKURS
+    const vidTasks = lec > 0 ? [
+      `Completa ${lec === 1 ? 'la lección' : `las ${lec} lecciones`} del videokurs de esta semana`,
+      'Haz los ejercicios de práctica que acompañan cada lección',
+      'Toma apuntes de los puntos gramaticales clave en tu cuaderno',
+      `Llevas ${lecAcumSub} de 20 lecciones del ${sub}`,
+    ] : [
+      'Repasa las lecciones del mes que te resultaron más difíciles',
+      'Revisa tus apuntes de gramática del mes completo',
+      'Haz los ejercicios adicionales disponibles en la plataforma',
+      'Identifica los 2-3 puntos gramaticales que más necesitas reforzar',
+    ];
+    acts.push({
+      emoji:'🎬',
+      name:'Videokurs – Gramática',
+      meta: lec>0
+        ? `${lec} lección${lec>1?'es':''} nuevas · Acumulado ${sub}: ${lecAcumSub}/20`
+        : `Repaso de lecciones · ${sub}`,
+      time: lec>0 ? `${lec*20}–${lec*30} min` : '20 min repaso',
+      tasks: vidTasks,
+      tipText: tip('video', globalMonth*4+wi),
+    });
+
+    // 2. AUDIOLIBRO
+    acts.push({
+      emoji:'🎧',
+      name:'Audiolibro',
+      meta: `Capítulo ${capNum} de 12 · ${sub} · Escucha y lectura`,
+      time:'20–30 min',
+      tasks:[
+        'Si aún no eres del nivel avanzado: lee primero el diálogo en español',
+        'Escucha el audio en alemán mientras lees el diálogo en alemán',
+        'Anota el vocabulario nuevo que encuentres',
+        isRepaso||isEval ? 'Repasa el capítulo más difícil del mes' : 'Relaciona el vocabulario nuevo con lo aprendido en el videokurs',
+      ],
+      tipText: tip('audio', globalMonth*4+wi),
+    });
+
+    // 3. GO! LAUT
+    acts.push({
+      emoji:'🗣️',
+      name:'GO! Laut – Escenarios',
+      meta:`${esc} escenario${esc>1?'s':''} esta semana · habla libre`,
+      time:`${esc*12}–${esc*18} min`,
+      tasks:[
+        `Elige ${esc === 1 ? 'un escenario nuevo' : `${esc} escenarios nuevos`} en GO! Laut`,
+        'Completa cada escenario hasta el final',
+        'Revisa el feedback que te da la plataforma',
+        'Repite el escenario aplicando las correcciones del feedback',
+      ],
+      tipText: tip('laut', globalMonth*4+wi),
+    });
+
+    // 4. VOCABULARIO
+    acts.push({
+      emoji:'📚',
+      name:'Vocabulario – App',
+      meta:`${voc} sesiones esta semana · 10 min c/u`,
+      time:`${voc*10} min (${voc} días)`,
+      tasks:[
+        `Completa las actividades de la app ${voc} días esta semana`,
+        'Haz todas las tareas y ejercicios de reproducción que te proponga',
+        'Anota en tu cuaderno el vocabulario nuevo que aparezca',
+        isRepaso||isEval ? 'Repasa las unidades que más te costaron este mes' : 'Mantén el ritmo diario sin saltarte sesiones',
+      ],
+      tipText: tip('vocab', globalMonth*4+wi),
+    });
+
+    // 5. CLASE EN VIVO
+    acts.push({
+      emoji:'🌐',
+      name:'Clase en vivo',
+      meta:`${clases} clase${clases>1?'s':''} · ${isEval?'Sesión de evaluación final':isRepaso?'Sesión de repaso':'Práctica oral'}`,
+      time:`${clases} × 60 min`,
+      tasks:[
+        clases>1
+          ? 'Asiste a las 2 clases en vivo de esta semana'
+          : isEval ? `Asiste a la sesión de evaluación final del ${sub}` : 'Asiste a la clase en vivo de esta semana',
+        'Prepara al menos una pregunta o duda de lo estudiado esta semana',
+        'Participa activamente en todas las dinámicas y conversaciones',
+        isEval ? `Comparte tu logro favorito de los 3 meses del ${sub}` : 'Anota las correcciones y frases nuevas que aprendas',
+      ],
+      tipText: tip('vivo', globalMonth*4+wi),
+    });
+
+    return { intro:introText, wtype, lec, esc, voc, clases, cap:1, capNum, activities:acts };
+  });
+}
+
+// ============================================================
+// STATE
+// ============================================================
+const SK = 'go_aleman_v4';
+function load(){ try{ return JSON.parse(localStorage.getItem(SK))||{}; }catch{ return {}; } }
+function save(s){ try{ localStorage.setItem(SK,JSON.stringify(s)); }catch{} }
+
+let S = load();
+if(!S.course)      S.course='A1';
+if(!S.checks)      S.checks={};
+if(!S.points)      S.points=0;
+if(!S.streak)      S.streak=0;
+if(!S.lastDay)     S.lastDay=null;
+if(!S.activeMonth) S.activeMonth=0;
+if(!S.activeWeek)  S.activeWeek={};
+
+function updateStreak(){
+  const today=new Date().toDateString();
+  if(S.lastDay===today) return;
+  const yest=new Date(Date.now()-86400000).toDateString();
+  S.streak=(S.lastDay===yest)?S.streak+1:1;
+  S.lastDay=today;
+  save(S);
+}
+
+// ============================================================
+// BADGES
+// ============================================================
+const BADGES=[
+  {id:'b1',emoji:'⭐',name:'Primera tarea',   req:s=>Object.keys(s.checks).length>=1},
+  {id:'b2',emoji:'📅',name:'Semana completa', req:s=>anyWeekDone(s)},
+  {id:'b3',emoji:'🏅',name:'Mes 1 completo',  req:s=>mDone(s,0)},
+  {id:'b4',emoji:'🎯',name:'Subnivel 1',      req:s=>subDone(s,0)},
+  {id:'b5',emoji:'🏆',name:'Curso completo',  req:s=>subDone(s,0)&&subDone(s,1)},
+  {id:'b6',emoji:'💪',name:'50 XP',           req:s=>s.points>=50},
+  {id:'b7',emoji:'🚀',name:'200 XP',          req:s=>s.points>=200},
+  {id:'b8',emoji:'💎',name:'500 XP',          req:s=>s.points>=500},
+  {id:'b9',emoji:'🔥',name:'7 días racha',    req:s=>s.streak>=7},
+  {id:'b10',emoji:'⚡',name:'30 días racha',  req:s=>s.streak>=30},
+];
+
+function getCourse(){ return COURSES.find(c=>c.id===S.course)||COURSES[0]; }
+
+function weekKey(mi,wi,ai){ return `${S.course}-${mi}-${wi}-${ai}`; }
+
+function wDone(s,mi,wi){
+  const c=getCourse();
+  const mn=mi%3, subOff=mi<3?0:1;
+  const wks=buildWeeks(c,mn,mi);
+  return wks[wi].activities.every((_,ai)=>s.checks[`${s.course}-${mi}-${wi}-${ai}`]);
+}
+function anyWeekDone(s){ for(let m=0;m<6;m++) for(let w=0;w<4;w++) if(wDone(s,m,w)) return true; return false; }
+function mDone(s,mi){ return [0,1,2,3].every(w=>wDone(s,mi,w)); }
+function subDone(s,sub){ const start=sub*3; return [start,start+1,start+2].every(m=>mDone(s,m)); }
+
+function renderBadges(){
+  document.getElementById('badgesGrid').innerHTML=BADGES.map(b=>{
+    const e=b.req(S);
+    return `<div class="badge-item"><div class="badge-icon ${e?'earned':'locked'}">${b.emoji}</div><div class="badge-name ${e?'earned':''}">${b.name}</div></div>`;
+  }).join('');
+}
+
+// ============================================================
+// STATS
+// ============================================================
+function totalTasks(){
+  const c=getCourse(); let t=0;
+  for(let m=0;m<6;m++) t+=buildWeeks(c,m%3,m).reduce((a,w)=>a+w.activities.length,0);
+  return t;
+}
+function doneTasks(){ return Object.values(S.checks).filter(Boolean).length; }
+
+function renderStats(){
+  const done=doneTasks(),total=totalTasks();
+  const pct=total>0?Math.round(done/total*100):0;
+  document.getElementById('statDone').textContent=done;
+  document.getElementById('statPoints').textContent=S.points;
+  document.getElementById('statStreak').textContent=S.streak;
+  document.getElementById('statPct').textContent=pct+'%';
+  document.getElementById('overallPct').textContent=pct+'%';
+  document.getElementById('overallBar').style.width=pct+'%';
+  document.getElementById('streakCount').textContent=S.streak+' días';
+  document.getElementById('streakMsg').textContent=
+    S.streak>=30?'¡Racha excepcional 🏆!':S.streak>=7?'¡Racha increíble!':S.streak>=3?'¡Vas muy bien!':'¡Empieza hoy!';
+
+  const c=getCourse();
+  document.getElementById('sub1label').textContent=`${c.sub1} (meses 1–3)`;
+  document.getElementById('sub2label').textContent=`${c.sub2} (meses 4–6)`;
+}
+
+// ============================================================
+// MONTH PROGRESS
+// ============================================================
+function monthPct(mi){
+  const c=getCourse();
+  const wks=buildWeeks(c,mi%3,mi);
+  let done=0,total=0;
+  wks.forEach((w,wi)=>w.activities.forEach((_,ai)=>{
+    total++;
+    if(S.checks[`${S.course}-${mi}-${wi}-${ai}`]) done++;
+  }));
+  return total>0?Math.round(done/total*100):0;
+}
+
+// ============================================================
+// RENDER HEADER CONTROLS
+// ============================================================
+function renderCourseSelector(){
+  document.getElementById('courseSelector').innerHTML=COURSES.map(c=>
+    `<button class="course-btn ${S.course===c.id?'active':''}" onclick="setCourse('${c.id}',this)">${c.label} <span style="opacity:.7;font-weight:400">${c.desc}</span></button>`
+  ).join('');
+  const c=getCourse();
+  document.getElementById('sh1').textContent=c.sub1+' · meses 1–3';
+  document.getElementById('sh2').textContent=c.sub2+' · meses 4–6';
+  // highlight active half
+  document.getElementById('sh1').classList.toggle('active-half', S.activeMonth<3);
+  document.getElementById('sh2').classList.toggle('active-half', S.activeMonth>=3);
+}
+
+// ============================================================
+// MONTH NAV (split into two sub-rows)
+// ============================================================
+function renderMonthNav(){
+  const c=getCourse();
+  const makeBtn=(mi)=>{
+    const pct=monthPct(mi);
+    return `<button class="month-btn ${S.activeMonth===mi?'active':''}" onclick="setMonth(${mi})">
+      <span class="m-num">Mes ${mi+1}</span>
+      <span class="m-name">${MONTH_NAMES[mi]}</span>
+      <div class="m-ring"><div class="m-ring-fill" style="width:${pct}%"></div></div>
+    </button>`;
+  };
+  document.getElementById('monthNavWrapper').innerHTML=`
+    <div class="month-nav-wrapper">
+      <div class="sublevel-section-label">Subnivel <span>${c.sub1}</span> – Meses 1 al 3</div>
+      <div class="months-row">${[0,1,2].map(makeBtn).join('')}</div>
+      <div class="sublevel-section-label">Subnivel <span>${c.sub2}</span> – Meses 4 al 6</div>
+      <div class="months-row">${[3,4,5].map(makeBtn).join('')}</div>
+    </div>`;
+}
+
+// ============================================================
+// WEEK SUMMARY BAR
+// ============================================================
+function weekSummaryHtml(wk){
+  const items=[
+    {emoji:'🎬',label:'Videokurs', val:wk.lec>0?`${wk.lec} lección${wk.lec>1?'es':''}`:'Repaso'},
+    {emoji:'🎧',label:'Audiolibro',val:`Cap. ${wk.capNum}/12`},
+    {emoji:'🗣️',label:'GO! Laut',  val:`${wk.esc} escenarios`},
+    {emoji:'📚',label:'Vocabulario',val:`${wk.voc} sesiones`},
+    {emoji:'🌐',label:'Clases',     val:`${wk.clases} en vivo`},
+  ];
+  return `<div class="week-summary">${items.map(it=>`<div class="ws-item"><span class="ws-emoji">${it.emoji}</span><div class="ws-label">${it.label}</div><div class="ws-val">${it.val}</div></div>`).join('')}</div>`;
+}
+
+// ============================================================
+// MONTH CONTENT
+// ============================================================
+function renderMonth(){
+  const mi=S.activeMonth;
+  const c=getCourse();
+  const wks=buildWeeks(c,mi%3,mi);
+  const pct=monthPct(mi);
+  const wKey=`${S.course}-${mi}`;
+  const awi=S.activeWeek[wKey]!==undefined?S.activeWeek[wKey]:0;
+  const wk=wks[awi];
+  const sub=mi<3?c.sub1:c.sub2;
+
+  const weekTabsHtml=[0,1,2,3].map(wi=>{
+    const done=wks[wi].activities.every((_,ai)=>S.checks[`${S.course}-${mi}-${wi}-${ai}`]);
+    const typeIcon=wks[wi].wtype==='evaluacion'?'📋':wks[wi].wtype==='repaso'?'🔄':wks[wi].wtype==='intensiva'?'⚡':'';
+    return `<button class="week-tab ${awi===wi?'active':''}" onclick="setWeek(${wi})">
+      ${typeIcon} Sem ${wi+1}${done?'<span class="wt-dot"></span>':''}
+    </button>`;
+  }).join('');
+
+  const actsHtml=wk.activities.map((act,ai)=>{
+    const key=`${S.course}-${mi}-${awi}-${ai}`;
+    const chk=!!S.checks[key];
+    const tasksHtml=act.tasks.map(t=>`<div class="task-item"><div class="task-dot"></div><span>${t}</span></div>`).join('');
+    return `<div class="activity-item ${chk?'completed':''}" id="act-${mi}-${awi}-${ai}">
+      <div class="activity-header" onclick="toggleAct(this)">
+        <div class="activity-check ${chk?'checked':''}" onclick="event.stopPropagation();doCheck('${key}')">
+          <span class="check-icon">✓</span>
+        </div>
+        <span class="activity-emoji">${act.emoji}</span>
+        <div class="activity-info">
+          <div class="activity-name">${act.name}</div>
+          <div class="activity-meta">${act.meta}</div>
+        </div>
+        <div class="activity-time">${act.time||''}</div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="activity-detail">
+        <div class="detail-title">Tareas de esta actividad</div>
+        <div class="task-list">${tasksHtml}</div>
+        ${act.tipText?`<div class="tip-box"><span>💡</span><span>${act.tipText}</span></div>`:''}
+      </div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('monthContent').innerHTML=`
+    <div class="month-card">
+      <div class="month-card-header">
+        <div class="month-number">0${mi+1}</div>
+        <div class="month-info">
+          <div class="month-theme">Mes ${mi+1} – ${MONTH_NAMES[mi]}</div>
+          <div class="month-goal">${c.label} · ${c.desc}</div>
+          <div class="sublevel-chip">${sub} · ${mi<3?'meses 1–3':'meses 4–6'}</div>
+        </div>
+        <div class="month-progress-pill">✓ ${pct}%</div>
+      </div>
+      <div class="week-tabs">${weekTabsHtml}</div>
+      <div class="week-content">
+        <div class="week-intro">${wk.intro}</div>
+        ${weekSummaryHtml(wk)}
+        <div class="activities-list">${actsHtml}</div>
+      </div>
+    </div>`;
+}
+
+// ============================================================
+// INTERACTIONS
+// ============================================================
+function setCourse(id){
+  S.course=id; S.activeMonth=0; S.activeWeek={};
+  save(S); renderAll();
+}
+function setMonth(mi){
+  S.activeMonth=mi; save(S);
+  renderCourseSelector();
+  renderMonthNav();
+  renderMonth();
+}
+function setWeek(wi){
+  const wKey=`${S.course}-${S.activeMonth}`;
+  S.activeWeek[wKey]=wi; save(S); renderMonth();
+}
+function toggleAct(hdr){ hdr.closest('.activity-item').classList.toggle('open'); }
+function doCheck(key){
+  const was=!!S.checks[key];
+  S.checks[key]=!was;
+  if(!was){ S.points+=10; updateStreak(); showToast('+10 XP · ¡Actividad completada!'); }
+  else { S.points=Math.max(0,S.points-10); }
+  save(S); renderAll();
+}
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent='🎉 '+msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2600);
+}
+function renderAll(){
+  renderCourseSelector();
+  renderStats();
+  renderBadges();
+  renderMonthNav();
+  renderMonth();
+}
+
+// ============================================================
+// INIT
+// ============================================================
+updateStreak();
+renderAll();
+</script>
+</body>
+</html>
